@@ -4,7 +4,7 @@
 	"description": "",
 	"display": "standalone",
 	"icons": [{ "sizes": "any", "src": "/favicon.ico", "type": "image/x-icon" }],
-	"name": "skied core",
+	"name": "skycore",
 	"start_url": "/",
 	"theme_color": "#fff"
 }
