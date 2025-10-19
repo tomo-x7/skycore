@@ -164,6 +164,7 @@ export function createResolveDid(didResolver: DidResolver): (did: string) => Pro
 		if (handle == null) throw new Error("Invalid DID document:handle");
 		const pdsEndpoint = getPdsEndpoint(doc);
 		if (pdsEndpoint == null) throw new Error("Invalid DID document:pdsEndpoint");
+		console.log(did);
 		return {
 			handle,
 			pdsEndpoint,

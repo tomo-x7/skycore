@@ -16,7 +16,12 @@ export function Timeline({ feed }: { feed: string | "following" }) {
 	const timelineRef = useRef<HTMLDivElement>(null);
 	const load = useCallback(
 		(cursor: string | undefined) => {
-			(feed === "following" ? fetcher.getTimeline({ cursor }) : fetcher.getFeed({ cursor, feed })).then((res) => {
+			(feed === "following"
+				? fetcher.getTimeline({ cursor })
+				: (() => {
+						throw new Error("Not implemented");
+					})()
+			).then((res) => {
 				if (!res.ok) {
 					setList((old) => [...old, { $type: "error", cursor, error: res.error }]);
 					return;
@@ -115,7 +120,7 @@ function MoreLoader({ cursor, observer }: { observer: IntersectionObserver | nul
 		};
 	}, [observer]);
 	return (
-		<div data-cursor={cursor} ref={ref} style={{ visibility: "hidden",height:0 }}>
+		<div data-cursor={cursor} ref={ref} style={{ visibility: "hidden", height: 0 }}>
 			loadmore {cursor ?? "init"}
 		</div>
 	);
